@@ -1,0 +1,574 @@
+{
+  "dataset": "Official StatsBomb Open Data \u2014 149 Matches (WC 2022, Euro 2024, Invincible Bayer Leverkusen 23/24)",
+  "scale": {
+    "matches": 149,
+    "total_events": 543651,
+    "passes_and_carries": 291907,
+    "eligible_outfield_players_270min": 358,
+    "teams_3plus_matches": 45
+  },
+  "markov_xt": {
+    "grid_shape": "12x8 (96 zones)",
+    "bellman_iterations": 30,
+    "max_zone_xt": 0.184,
+    "min_zone_xt": 0.0034,
+    "xt_grid": [
+      [
+        0.00335,
+        0.00464,
+        0.00584,
+        0.00709,
+        0.0088,
+        0.01063,
+        0.01316,
+        0.01607,
+        0.01984,
+        0.02319,
+        0.02584,
+        0.03222
+      ],
+      [
+        0.00427,
+        0.00556,
+        0.00687,
+        0.00839,
+        0.01023,
+        0.01223,
+        0.01481,
+        0.01784,
+        0.02188,
+        0.02623,
+        0.0308,
+        0.03097
+      ],
+      [
+        0.00503,
+        0.00622,
+        0.00758,
+        0.00912,
+        0.01083,
+        0.01277,
+        0.01546,
+        0.01867,
+        0.02412,
+        0.03099,
+        0.04609,
+        0.04353
+      ],
+      [
+        0.00579,
+        0.00668,
+        0.00802,
+        0.0094,
+        0.0112,
+        0.01341,
+        0.01606,
+        0.01977,
+        0.02457,
+        0.03804,
+        0.09198,
+        0.17578
+      ],
+      [
+        0.00576,
+        0.00653,
+        0.00791,
+        0.0096,
+        0.011,
+        0.01337,
+        0.01525,
+        0.02025,
+        0.02628,
+        0.04081,
+        0.17521,
+        0.18402
+      ],
+      [
+        0.00507,
+        0.00636,
+        0.00763,
+        0.00923,
+        0.01092,
+        0.01302,
+        0.0158,
+        0.01945,
+        0.02558,
+        0.0345,
+        0.05083,
+        0.04467
+      ],
+      [
+        0.00434,
+        0.00546,
+        0.00685,
+        0.00852,
+        0.01004,
+        0.01215,
+        0.01499,
+        0.01819,
+        0.02304,
+        0.02948,
+        0.03365,
+        0.03352
+      ],
+      [
+        0.00338,
+        0.00464,
+        0.00577,
+        0.00727,
+        0.00896,
+        0.01062,
+        0.01314,
+        0.01673,
+        0.02089,
+        0.02524,
+        0.02658,
+        0.0334
+      ]
+    ]
+  },
+  "vaep": {
+    "total_on_ball_actions": 337949,
+    "train_matches": 104,
+    "val_matches": 22,
+    "test_matches": 23,
+    "score_rate_pct": 1.081,
+    "concede_rate_pct": 0.207,
+    "scoring_models": {
+      "Naive Base Rate": {
+        "val_roc_auc": 0.5,
+        "test_roc_auc": 0.5,
+        "test_roc_auc_ci95": [
+          0.5,
+          0.5
+        ],
+        "test_pr_auc": 0.0107,
+        "test_brier": 0.01056
+      },
+      "Logistic Regression": {
+        "val_roc_auc": 0.781,
+        "test_roc_auc": 0.7744,
+        "test_roc_auc_ci95": [
+          0.7518,
+          0.7961
+        ],
+        "test_pr_auc": 0.2064,
+        "test_brier": 0.0093
+      },
+      "LightGBM VAEP": {
+        "val_roc_auc": 0.7856,
+        "test_roc_auc": 0.7839,
+        "test_roc_auc_ci95": [
+          0.7642,
+          0.8034
+        ],
+        "test_pr_auc": 0.2097,
+        "test_brier": 0.00916
+      }
+    },
+    "scoring_selected": "LightGBM VAEP",
+    "conceding_models": {
+      "Naive Base Rate": {
+        "val_roc_auc": 0.5,
+        "test_roc_auc": 0.5,
+        "test_roc_auc_ci95": [
+          0.5,
+          0.5
+        ],
+        "test_pr_auc": 0.0019,
+        "test_brier": 0.0019
+      },
+      "Logistic Regression": {
+        "val_roc_auc": 0.8212,
+        "test_roc_auc": 0.7316,
+        "test_roc_auc_ci95": [
+          0.6805,
+          0.7817
+        ],
+        "test_pr_auc": 0.0082,
+        "test_brier": 0.0019
+      },
+      "LightGBM VAEP": {
+        "val_roc_auc": 0.8229,
+        "test_roc_auc": 0.7092,
+        "test_roc_auc_ci95": [
+          0.6539,
+          0.7639
+        ],
+        "test_pr_auc": 0.0094,
+        "test_brier": 0.00191
+      }
+    },
+    "conceding_selected": "LightGBM VAEP",
+    "top10_vaep_shap": [
+      {
+        "feature": "dist_goal_end",
+        "mean_abs_shap": 0.457,
+        "direction": "reduces_threat"
+      },
+      {
+        "feature": "is_complete",
+        "mean_abs_shap": 0.2263,
+        "direction": "increases_threat"
+      },
+      {
+        "feature": "end_x",
+        "mean_abs_shap": 0.1092,
+        "direction": "increases_threat"
+      },
+      {
+        "feature": "end_zone_xt",
+        "mean_abs_shap": 0.1067,
+        "direction": "increases_threat"
+      },
+      {
+        "feature": "x",
+        "mean_abs_shap": 0.1037,
+        "direction": "increases_threat"
+      },
+      {
+        "feature": "prog_toward_goal",
+        "mean_abs_shap": 0.0844,
+        "direction": "increases_threat"
+      },
+      {
+        "feature": "move_dist",
+        "mean_abs_shap": 0.0759,
+        "direction": "increases_threat"
+      },
+      {
+        "feature": "dx",
+        "mean_abs_shap": 0.0618,
+        "direction": "increases_threat"
+      },
+      {
+        "feature": "end_y",
+        "mean_abs_shap": 0.0585,
+        "direction": "reduces_threat"
+      },
+      {
+        "feature": "sec_since_prev",
+        "mean_abs_shap": 0.0514,
+        "direction": "reduces_threat"
+      }
+    ]
+  },
+  "xpass": {
+    "total_passes_modeled": 161617,
+    "overall_completion_pct": 83.56,
+    "logistic_test_auc": 0.8883,
+    "logistic_test_brier": 0.0914,
+    "lightgbm_test_auc": 0.9308,
+    "lightgbm_test_auc_ci95": [
+      0.9267,
+      0.9345
+    ],
+    "lightgbm_test_brier": 0.072
+  },
+  "top10_players_vaep": [
+    {
+      "player_name": "Lionel Andr\u00e9s Messi Cuccittini",
+      "team": "Argentina",
+      "position": "Right Center Forward",
+      "minutes": 731,
+      "vaep_p90": 1.0536,
+      "vaep_off_p90": 1.3192,
+      "vaep_def_p90": -0.2656,
+      "total_xt_p90": 0.389,
+      "pass_xt_p90": 0.1847,
+      "carry_xt_p90": 0.2043
+    },
+    {
+      "player_name": "Xherdan Shaqiri",
+      "team": "Switzerland",
+      "position": "Right Wing",
+      "minutes": 298,
+      "vaep_p90": 0.8945,
+      "vaep_off_p90": 1.1135,
+      "vaep_def_p90": -0.219,
+      "total_xt_p90": 0.2418,
+      "pass_xt_p90": 0.1739,
+      "carry_xt_p90": 0.0679
+    },
+    {
+      "player_name": "Ritsu Doan",
+      "team": "Japan",
+      "position": "Right Wing",
+      "minutes": 398,
+      "vaep_p90": 0.7679,
+      "vaep_off_p90": 0.7508,
+      "vaep_def_p90": 0.0171,
+      "total_xt_p90": 0.2336,
+      "pass_xt_p90": 0.1688,
+      "carry_xt_p90": 0.0648
+    },
+    {
+      "player_name": "Bruno Miguel Borges Fernandes",
+      "team": "Portugal",
+      "position": "Center Attacking Midfield",
+      "minutes": 764,
+      "vaep_p90": 0.7011,
+      "vaep_off_p90": 0.7598,
+      "vaep_def_p90": -0.0587,
+      "total_xt_p90": 0.3791,
+      "pass_xt_p90": 0.2616,
+      "carry_xt_p90": 0.1175
+    },
+    {
+      "player_name": "Salem Mohammed Al Dawsari",
+      "team": "Saudi Arabia",
+      "position": "Left Wing",
+      "minutes": 297,
+      "vaep_p90": 0.6923,
+      "vaep_off_p90": 0.7071,
+      "vaep_def_p90": -0.0148,
+      "total_xt_p90": 0.3274,
+      "pass_xt_p90": 0.2006,
+      "carry_xt_p90": 0.1268
+    },
+    {
+      "player_name": "Wout Weghorst",
+      "team": "Netherlands",
+      "position": "Center Forward",
+      "minutes": 409,
+      "vaep_p90": 0.669,
+      "vaep_off_p90": 0.8341,
+      "vaep_def_p90": -0.1651,
+      "total_xt_p90": -0.0054,
+      "pass_xt_p90": 0.0039,
+      "carry_xt_p90": -0.0093
+    },
+    {
+      "player_name": "Ferr\u00e1n Torres Garc\u00eda",
+      "team": "Spain",
+      "position": "Right Wing",
+      "minutes": 375,
+      "vaep_p90": 0.656,
+      "vaep_off_p90": 0.6925,
+      "vaep_def_p90": -0.0365,
+      "total_xt_p90": 0.1372,
+      "pass_xt_p90": 0.02,
+      "carry_xt_p90": 0.1172
+    },
+    {
+      "player_name": "Ivan Schranz",
+      "team": "Slovakia",
+      "position": "Right Wing",
+      "minutes": 328,
+      "vaep_p90": 0.6301,
+      "vaep_off_p90": 0.6246,
+      "vaep_def_p90": 0.0055,
+      "total_xt_p90": 0.034,
+      "pass_xt_p90": 0.0321,
+      "carry_xt_p90": 0.0019
+    },
+    {
+      "player_name": "Kylian Mbapp\u00e9 Lottin",
+      "team": "France",
+      "position": "Left Wing",
+      "minutes": 1110,
+      "vaep_p90": 0.6184,
+      "vaep_off_p90": 0.6975,
+      "vaep_def_p90": -0.0791,
+      "total_xt_p90": 0.2859,
+      "pass_xt_p90": 0.1152,
+      "carry_xt_p90": 0.1707
+    },
+    {
+      "player_name": "Georges Mikautadze",
+      "team": "Georgia",
+      "position": "Right Center Forward",
+      "minutes": 351,
+      "vaep_p90": 0.6145,
+      "vaep_off_p90": 0.6489,
+      "vaep_def_p90": -0.0344,
+      "total_xt_p90": 0.063,
+      "pass_xt_p90": 0.0088,
+      "carry_xt_p90": 0.0542
+    }
+  ],
+  "top10_players_xt": [
+    {
+      "player_name": "Raphael Dias Belloli",
+      "team": "Brazil",
+      "position": "Right Wing",
+      "minutes": 320,
+      "total_xt_p90": 0.6027,
+      "pass_xt_p90": 0.4224,
+      "carry_xt_p90": 0.1803,
+      "vaep_p90": 0.4419
+    },
+    {
+      "player_name": "Vladim\u00edr Coufal",
+      "team": "Czech Republic",
+      "position": "Right Wing Back",
+      "minutes": 285,
+      "total_xt_p90": 0.5719,
+      "pass_xt_p90": 0.5363,
+      "carry_xt_p90": 0.0356,
+      "vaep_p90": 0.399
+    },
+    {
+      "player_name": "Lamine Yamal Nasraoui Ebana",
+      "team": "Spain",
+      "position": "Right Wing",
+      "minutes": 505,
+      "total_xt_p90": 0.5486,
+      "pass_xt_p90": 0.2486,
+      "carry_xt_p90": 0.3,
+      "vaep_p90": 0.54
+    },
+    {
+      "player_name": "Toni Kroos",
+      "team": "Germany",
+      "position": "Left Defensive Midfield",
+      "minutes": 487,
+      "total_xt_p90": 0.5103,
+      "pass_xt_p90": 0.4539,
+      "carry_xt_p90": 0.0564,
+      "vaep_p90": 0.3516
+    },
+    {
+      "player_name": "Jeremy Doku",
+      "team": "Belgium",
+      "position": "Left Wing",
+      "minutes": 336,
+      "total_xt_p90": 0.4613,
+      "pass_xt_p90": 0.1739,
+      "carry_xt_p90": 0.2874,
+      "vaep_p90": 0.2243
+    },
+    {
+      "player_name": "Ousmane Demb\u00e9l\u00e9",
+      "team": "France",
+      "position": "Right Wing",
+      "minutes": 784,
+      "total_xt_p90": 0.4425,
+      "pass_xt_p90": 0.2595,
+      "carry_xt_p90": 0.183,
+      "vaep_p90": 0.2484
+    },
+    {
+      "player_name": "\u00c1ngel Fabi\u00e1n Di Mar\u00eda Hern\u00e1ndez",
+      "team": "Argentina",
+      "position": "Right Midfield",
+      "minutes": 299,
+      "total_xt_p90": 0.4289,
+      "pass_xt_p90": 0.2739,
+      "carry_xt_p90": 0.155,
+      "vaep_p90": 0.4813
+    },
+    {
+      "player_name": "Du\u0161an Tadi\u0107",
+      "team": "Serbia",
+      "position": "Right Attacking Midfield",
+      "minutes": 430,
+      "total_xt_p90": 0.4177,
+      "pass_xt_p90": 0.3791,
+      "carry_xt_p90": 0.0386,
+      "vaep_p90": 0.3808
+    },
+    {
+      "player_name": "Christian Dannemann Eriksen",
+      "team": "Denmark",
+      "position": "Left Attacking Midfield",
+      "minutes": 644,
+      "total_xt_p90": 0.4119,
+      "pass_xt_p90": 0.3529,
+      "carry_xt_p90": 0.059,
+      "vaep_p90": 0.3184
+    },
+    {
+      "player_name": "Kevin De Bruyne",
+      "team": "Belgium",
+      "position": "Center Attacking Midfield",
+      "minutes": 660,
+      "total_xt_p90": 0.3907,
+      "pass_xt_p90": 0.2893,
+      "carry_xt_p90": 0.1014,
+      "vaep_p90": 0.3081
+    }
+  ],
+  "top8_teams": [
+    {
+      "team": "Germany",
+      "matches": 8,
+      "total_xt_pm": 2.528,
+      "pass_xt_pm": 1.79,
+      "carry_xt_pm": 0.738,
+      "vaep_total_pm": 2.866,
+      "vaep_off_pm": 2.745,
+      "vaep_def_pm": 0.121
+    },
+    {
+      "team": "Bayer Leverkusen",
+      "matches": 34,
+      "total_xt_pm": 2.216,
+      "pass_xt_pm": 1.481,
+      "carry_xt_pm": 0.735,
+      "vaep_total_pm": 3.025,
+      "vaep_off_pm": 2.903,
+      "vaep_def_pm": 0.122
+    },
+    {
+      "team": "Brazil",
+      "matches": 5,
+      "total_xt_pm": 2.151,
+      "pass_xt_pm": 1.418,
+      "carry_xt_pm": 0.733,
+      "vaep_total_pm": 2.044,
+      "vaep_off_pm": 2.576,
+      "vaep_def_pm": -0.532
+    },
+    {
+      "team": "Spain",
+      "matches": 11,
+      "total_xt_pm": 1.876,
+      "pass_xt_pm": 1.089,
+      "carry_xt_pm": 0.787,
+      "vaep_total_pm": 2.32,
+      "vaep_off_pm": 2.394,
+      "vaep_def_pm": -0.074
+    },
+    {
+      "team": "France",
+      "matches": 13,
+      "total_xt_pm": 1.827,
+      "pass_xt_pm": 1.172,
+      "carry_xt_pm": 0.655,
+      "vaep_total_pm": 1.897,
+      "vaep_off_pm": 2.222,
+      "vaep_def_pm": -0.325
+    },
+    {
+      "team": "Portugal",
+      "matches": 10,
+      "total_xt_pm": 1.749,
+      "pass_xt_pm": 1.058,
+      "carry_xt_pm": 0.691,
+      "vaep_total_pm": 2.01,
+      "vaep_off_pm": 2.414,
+      "vaep_def_pm": -0.404
+    },
+    {
+      "team": "Austria",
+      "matches": 4,
+      "total_xt_pm": 1.742,
+      "pass_xt_pm": 1.263,
+      "carry_xt_pm": 0.479,
+      "vaep_total_pm": 1.783,
+      "vaep_off_pm": 1.695,
+      "vaep_def_pm": 0.088
+    },
+    {
+      "team": "Canada",
+      "matches": 3,
+      "total_xt_pm": 1.697,
+      "pass_xt_pm": 1.312,
+      "carry_xt_pm": 0.385,
+      "vaep_total_pm": 0.902,
+      "vaep_off_pm": 0.765,
+      "vaep_def_pm": 0.138
+    }
+  ]
+}

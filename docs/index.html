@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Football Action Valuation — Live Markov xT, VAEP &amp; xPass Explorer | Mostafa Saad</title>
+  <meta name="description" content="Interactive Markov Chain Expected Threat (xT) Pitch Simulator, Match-Grouped VAEP Player Leaderboard & Pass Risk-Reward Explorer built on 149 official StatsBomb matches." />
+  <meta property="og:image" content="https://raw.githubusercontent.com/mostafasaad91/football-vaep-xt-action-valuation/main/assets/social-preview.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand-group">
+        <span class="live-badge mono"><span class="pulse"></span>LIVE FOOTBALL LAB · 149 OFFICIAL STATSBOMB MATCHES</span>
+        <h1>Football Action Valuation <span class="emerald">Markov xT · VAEP · xPass</span></h1>
+      </div>
+      <nav class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-tab="xt" type="button" data-i18n="t1">01 · Interactive xT Pitch &amp; SHAP</button>
+        <button class="tab-btn" data-tab="players" type="button" data-i18n="t2">02 · VAEP &amp; xPass Leaderboard</button>
+        <button class="tab-btn" data-tab="gallery" type="button" data-i18n="t3">03 · Teams &amp; 10-Visual Gallery</button>
+      </nav>
+      <div class="top-actions">
+        <button class="pill-btn mono" id="themeToggle" type="button">☀</button>
+        <button class="pill-btn mono" id="langToggle" type="button">عربي</button>
+        <a href="https://github.com/mostafasaad91/football-vaep-xt-action-valuation" class="pill-btn mono external-only" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://mostafasaad91.github.io/?track=football" class="pill-btn em-btn mono external-only" target="_blank" rel="noopener">Football Lab ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap main-body">
+    <section class="kpi-strip">
+      <div class="kpi-card glass"><span class="kpi-lbl mono">STATSBOMB SCALE</span><strong class="kpi-val emerald mono" id="kEvents">—</strong><span class="kpi-sub">149 matches (WC22 · Euro24 · BL)</span></div>
+      <div class="kpi-card glass"><span class="kpi-lbl mono">MARKOV xT PEAK</span><strong class="kpi-val cyan mono" id="kXtMax">—</strong><span class="kpi-sub" id="kXtIter">12×8 Bellman surface</span></div>
+      <div class="kpi-card glass"><span class="kpi-lbl mono">VAEP P(SCORE) AUC</span><strong class="kpi-val emerald mono" id="kVaepAuc">—</strong><span class="kpi-sub" id="kVaepBrier">Match-grouped zero leakage</span></div>
+      <div class="kpi-card glass"><span class="kpi-lbl mono">xPass TEST AUC</span><strong class="kpi-val violet mono" id="kXpassAuc">—</strong><span class="kpi-sub" id="kXpassCnt">Open-play pass completion</span></div>
+      <div class="kpi-card glass"><span class="kpi-lbl mono">ELIGIBLE PLAYERS</span><strong class="kpi-val amber mono" id="kPlayers">—</strong><span class="kpi-sub">Outfield · 270+ min gate</span></div>
+      <div class="kpi-card glass"><span class="kpi-lbl mono">VISUAL SUITE</span><strong class="kpi-val cyan mono">10 AMOLED</strong><span class="kpi-sub">Full tactical pitch audit</span></div>
+    </section>
+
+    <!-- PAGE 1: INTERACTIVE xT PITCH & TREESHAP -->
+    <section class="tab-panel active" id="panel-xt">
+      <div class="grid-2-wide">
+        <div class="card glass">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow mono emerald">CLICK ANY START ZONE (CYAN) THEN END ZONE (EMERALD) · ATTACK → RIGHT</span>
+              <h2 data-i18n="h_xt">Interactive 12×8 Learned Markov Chain Expected Threat (xT) Pitch</h2>
+            </div>
+          </div>
+          <div class="xt-grid" id="xtGrid"></div>
+          <div class="sim-box mono">
+            <div class="sim-kpi"><span>START ZONE xT (CYAN)</span><strong class="cyan" id="simStart">—</strong></div>
+            <div class="sim-kpi"><span>END ZONE xT (EMERALD)</span><strong class="emerald" id="simEnd">—</strong></div>
+            <div class="sim-kpi"><span>NET ACTION VALUE (ΔxT)</span><strong class="amber" id="simDelta">—</strong></div>
+          </div>
+        </div>
+        <div class="card glass">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow mono cyan">EXPLAINABLE AI · TREESHAP ON VAEP P(SCORE)</span>
+              <h2 data-i18n="h_shap">Top-10 VAEP Action Value Drivers</h2>
+            </div>
+          </div>
+          <div class="chart-wrap h-330"><canvas id="chartShap"></canvas></div>
+          <div class="note-strip mono"><span>Strict GroupShuffleSplit(match_id):</span> <strong class="emerald">Zero Within-Match Leakage</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: PLAYER LEADERBOARD -->
+    <section class="tab-panel" id="panel-players">
+      <div class="card glass">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow mono emerald">270+ MIN OUTFIELD PLAYERS · SORTED BY TOTAL VAEP / 90</span>
+            <h2 data-i18n="h_pl">VAEP, Markov xT (Pass vs Carry) &amp; xPass Risk-Reward Leaderboard</h2>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <input type="search" id="plSearch" class="search-input mono" placeholder="Search Player, Team or Position..." />
+            <select id="plSort" class="search-input mono">
+              <option value="vaep">Sort: Total VAEP/90</option>
+              <option value="v_ns">Sort: Non-Shot VAEP/90</option>
+              <option value="xt">Sort: Total xT/90</option>
+              <option value="p_xt">Sort: Pass xT/90</option>
+              <option value="c_xt">Sort: Carry xT/90</option>
+              <option value="pcoe">Sort: Pass Over Expected</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table mono">
+            <thead><tr><th>Player</th><th>Team</th><th>Position</th><th>Min</th><th>VAEP/90</th><th>Off</th><th>Def</th><th>Non-Shot</th><th>xT/90</th><th>Pass xT</th><th>Carry xT</th><th>Comp%</th><th>PCOE</th></tr></thead>
+            <tbody id="plBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: TEAMS & 10-VISUAL GALLERY -->
+    <section class="tab-panel" id="panel-gallery">
+      <div class="card glass">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow mono cyan">TEAM PROGRESSION DNA (MIN 3 MATCHES)</span>
+            <h2 data-i18n="h_tm">Top-14 Teams: Pass xT vs Carry xT per Match</h2>
+          </div>
+        </div>
+        <div class="chart-wrap h-330"><canvas id="chartTeams"></canvas></div>
+      </div>
+      <div class="card glass mt-1">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow mono emerald">COMPLETE 10-VISUAL TRUE AMOLED SUITE</span>
+            <h2 data-i18n="h_gal">Full Tactical Pitch &amp; ML Proof Gallery (10 Figures)</h2>
+          </div>
+        </div>
+        <div class="gallery-grid" id="galGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot mono">
+    <span>Built by Mostafa Saad · Official StatsBomb Open Data (149 Matches) · 100% Real Verified Event Streams</span>
+    <div>
+      <a href="https://github.com/mostafasaad91/football-vaep-xt-action-valuation" target="_blank" rel="noopener">GitHub Repo</a> ·
+      <a href="https://mostafasaad91.github.io/?track=football" target="_blank" rel="noopener">Football Lab</a>
+    </div>
+  </footer>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
